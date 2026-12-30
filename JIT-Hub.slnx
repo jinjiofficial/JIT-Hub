@@ -5,6 +5,7 @@
     <Project Path="src/Updater/Updater.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Fixture/Fixture.csproj" />
     <Project Path="tests/Tests.csproj" />
   </Folder>
 </Solution>

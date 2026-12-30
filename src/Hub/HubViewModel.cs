@@ -23,6 +23,7 @@ public class Job(Item item,bool download,bool automatic){
  public string? Error,Output;
  public Meter? Meter;
  public CancellationTokenSource Stop=new();
+ public bool InFlight;
  public bool Busy=>State is Stage.Installing or Stage.Validating or Stage.Verifying or Stage.Downloading or Stage.AwaitingConfirmation;
  public bool Active=>Busy||State is Stage.Queued or Stage.Paused;
 }
@@ -41,18 +42,31 @@ public sealed class HubViewModel {
  public event Action<string>? Notice;
  public Func<Job,bool> Confirm=_=>false;
  public bool Checking,Online,Offline,Running;
+ readonly Catalog bundled;
  public string? Issue;
  public int Pending=>Items.Count(i=>i.Update);
  public string Logs=>Directory.CreateDirectory(store.At("logs")).FullName;
  public HubViewModel(string root,bool offline=false){
   store=new(root);Offline=offline;S=store.Load("settings.json",new Settings());History=store.Load("update-history.json",new List<History>());
   manager=new(store);var http=CatalogClient.Client();client=new(store,http);downloads=new(http);
-  var cat=client.Cached("catalog-cache.json",CatalogClient.Remote)??Data.Parse<Catalog>(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"catalog.json"))).Check();
+  bundled=Data.Parse<Catalog>(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"catalog.json"))).Check();
+  var cat=client.Cached("catalog-cache.json",CatalogClient.Remote)??bundled;
+  cat=Restrict(cat);
   Items=cat.Products.Where(p=>p.Enabled).Select(p=>new Item(p){Remote=client.Cached(CatalogClient.Key(p),b=>CatalogClient.Latest(b,S.Preview))}).ToList();
+ }
+ Catalog Restrict(Catalog input){
+  if(Trust.Keys.PublicKey!="")return input;
+  // No unsigned remote catalog may redefine a local executable or install handler.
+  var safe=input.Products.Select(p=>{
+   var known=bundled.Products.SingleOrDefault(x=>x.Repository==p.Repository);
+   if(known==null)return p with{DistributionType="documentation",Executable="",Actions=["docs"],AssetPattern=""};
+   return known with{Enabled=p.Enabled,Description=p.Description};
+  }).ToList();
+  return input with{Products=safe};
  }
  static string? ReadFontVersion(string folder){
   try{
-   var f=Directory.EnumerateFiles(folder,"*JIT*Sans*Regular*.ttf").First();
+   var f=Directory.EnumerateFiles(folder,"*JIT*Sans*.ttf").First();
    var font=new System.Windows.Media.GlyphTypeface(new Uri(f));
    var text=font.VersionStrings.Values.First();
    var m=System.Text.RegularExpressions.Regex.Match(text,@"JIT Sans (\d+\.\d+\.\d+)");
@@ -74,7 +88,7 @@ public sealed class HubViewModel {
    if(!Offline){
     try{
      var cat=await client.Fetch("catalog-cache.json",CatalogClient.Url,CatalogClient.Remote);
-     var latest=cat.Products.Where(p=>p.Enabled).Select(p=>new Item(p){Remote=Items.FirstOrDefault(i=>i.P.Repository==p.Repository)?.Remote}).ToList();
+     var latest=Restrict(cat).Products.Where(p=>p.Enabled).Select(p=>new Item(p){Remote=Items.FirstOrDefault(i=>i.P.Repository==p.Repository)?.Remote}).ToList();
      foreach(var old in Items.Where(x=>x.Local!=null&&latest.All(y=>y.P.Id!=x.P.Id)))latest.Add(old);
      Items=latest;Online=true;
     }catch(Exception ex){Issue=Reason(ex);store.Log("catalog",ex);}
@@ -120,13 +134,13 @@ public sealed class HubViewModel {
  public void Pause(Job j,bool cancel){
   j.State=cancel?Stage.Cancelled:Stage.Paused;j.Stop.Cancel();Changed?.Invoke();
  }
- public void Resume(Job j){if(Running&&j.Stop.IsCancellationRequested&&j.State==Stage.Paused){_=Later(j);return;}j.Stop=new();j.State=Stage.Queued;j.Error=null;_=Pump();}
+ public void Resume(Job j){if(j.InFlight){_=Later(j);return;}j.Stop=new();j.State=Stage.Queued;j.Error=null;_=Pump();}
  async Task Later(Job j){await Task.Delay(300);if(j.State==Stage.Paused)Resume(j);}
  async Task Pump(){
   Changed?.Invoke();if(Running)return;Running=true;
   try{
    while(Jobs.LastOrDefault(x=>x.State==Stage.Queued) is {} j){
-    var i=j.Item;var p=i.P;var r=j.Release;var a=j.Asset;var token=j.Stop.Token;var from=i.Local?.Version??"—";
+    j.InFlight=true;var i=j.Item;var p=i.P;var r=j.Release;var a=j.Asset;var token=j.Stop.Token;var from=i.Local?.Version??"—";
     var root=S.Downloads;
     var context=Dispatcher.CurrentDispatcher;
     void Move(Stage stage){context.Invoke(()=>{j.State=stage;Changed?.Invoke();});}
@@ -151,11 +165,12 @@ public sealed class HubViewModel {
       if(p.DistributionType=="installer")file=Downloads.Export(part,root,a);
       i.Local=await Task.Run(()=>manager.Apply(p,r,a,file,S.Install,Move,signed));
       j.Output=i.Local.Folder;Move(Stage.Completed);
-      if(file==part)File.Delete(part);
+      if(file==part)try{File.Delete(part);}catch(IOException e){store.Log("cleanup",e);}
      }
     }catch(OperationCanceledException)when(token.IsCancellationRequested){if(j.State!=Stage.Paused)j.State=Stage.Cancelled;}
     catch(Exception ex){j.Error=Reason(ex);store.Log("transfer",ex);j.State=j.State is Stage.Installing or Stage.Validating?Stage.RecoveryRequired:Stage.Failed;}
     finally{
+     j.InFlight=false;
      if(j.State!=Stage.Paused){
       History.Insert(0,new(p.Name,from,r.Tag,DateTimeOffset.Now,j.State,j.Error));
       History=History.Take(150).ToList();store.Save("update-history.json",History);
@@ -166,4 +181,5 @@ public sealed class HubViewModel {
   }catch(Exception ex){store.Log("queue",ex);Notice?.Invoke(Reason(ex));}finally{Running=false;Changed?.Invoke();}
  }
 }
+
 

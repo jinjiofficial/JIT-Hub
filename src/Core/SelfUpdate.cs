@@ -35,9 +35,10 @@ public static class SelfUpdate {
  public static void Run(string root,bool apply){
   string At(string s)=>Trust.Child(root,s);
   Trust.Normal(root);
+  if(!apply)Recover(root);
   var exe=At("app/"+Client);
   Process Start(bool probe)=>Process.Start(new ProcessStartInfo(exe,probe?"--updated":""){UseShellExecute=false,WorkingDirectory=At("app")})!;
-  if(!apply){Recover(root);Start(false);return;}
+  if(!apply){Start(false);return;}
   var job=Data.Parse<Handoff>(File.ReadAllText(At(".hub-job")));
   var p=Product.Self();var a=job.Asset;var r=job.Release;
   Trust.Source(p,r,a);

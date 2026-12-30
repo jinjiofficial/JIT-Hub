@@ -6,7 +6,7 @@
       "id": "jit-vault",
       "name": "JIT VAULT",
       "description": {
-        "ko": "내 기기에 암호를 보관하는 비밀번호 관리자",
+        "ko": "내 기기에 보관하는 비밀번호 관리 앱",
         "en": "Local-first password manager"
       },
       "category": "applications",
@@ -33,7 +33,7 @@
       "id": "jit-forge",
       "name": "JIT FORGE",
       "description": {
-        "ko": "Windows 설치 프로그램을 만드는 시각 편집기",
+        "ko": "Windows 설치 프로그램 제작 도구",
         "en": "Visual Windows installer builder"
       },
       "category": "developer",
@@ -60,7 +60,7 @@
       "id": "jit-notepad",
       "name": "JIT NOTEPAD",
       "description": {
-        "ko": "한글과 영어를 지원하는 가벼운 텍스트 편집기",
+        "ko": "한영 지원 경량 텍스트 편집기",
         "en": "Lightweight native text editor"
       },
       "category": "applications",

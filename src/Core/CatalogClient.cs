@@ -52,6 +52,7 @@ public sealed class CatalogClient(Store store,HttpClient http){
     r.GetProperty("body").GetString()??"",r.GetProperty("published_at").GetDateTimeOffset(),pre,
     r.GetProperty("assets").EnumerateArray().Select(a=>new Asset(a.GetProperty("name").GetString()!,a.GetProperty("size").GetInt64(),a.GetProperty("browser_download_url").GetString()!,a.TryGetProperty("digest",out var hash)?hash.GetString()??"":"")).ToArray()));
   }
+  if(list.Count==0 && doc.RootElement.EnumerateArray().Any(r=>!r.GetProperty("draft").GetBoolean()&&Sem.Read(r.GetProperty("tag_name").GetString())==null))throw new InvalidDataException("version");
   return list.OrderByDescending(r=>Sem.Read(r.Tag)).ThenByDescending(r=>r.Date).FirstOrDefault();
  }
  public static string Key(Product p)=>"release-cache/"+p.Id+".json";

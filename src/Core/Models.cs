@@ -49,7 +49,7 @@ public record Catalog(int SchemaVersion,string Publisher,List<Product> Products)
      p.DistributionType is not ("installer" or "portable" or "font" or "archive" or "library" or "documentation" or "external")||
      (p.DistributionType is "installer" or "portable") != (p.Executable!="")||
      p.Actions.Any(x=>x is not ("launch" or "update" or "remove" or "download" or "install" or "docs"))||
-     p.Description["ko"].Length>300||p.Description["en"].Length>300||!Regex.IsMatch(p.Name,@"^[\w .-]{1,64}\z")||p.Name is "." or ".."||p.Platforms.Length<1||p.Icon.Length>32||p.Category.Length>32)
+     p.Description["ko"].Length>300||p.Description["en"].Length>300||!Regex.IsMatch(p.Name,@"^[\w .-]{1,64}\z")||p.Name is "." or ".."||p.Platforms.Length<1||p.Icon.Length>32||p.Category.Length>32||p.License.Length>80)
     throw new InvalidDataException("catalog");
   } return this;
  }

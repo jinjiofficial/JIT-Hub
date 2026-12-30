@@ -2,6 +2,7 @@
 <PropertyGroup><OutputType>Exe</OutputType><AssemblyName>JIT.Hub.Tests</AssemblyName>
 
 </PropertyGroup>
-<ItemGroup><ProjectReference Include="../src/Core/Core.csproj" />
+<ItemGroup><Compile Remove="Fixture/**/*.cs" /><ProjectReference Include="Fixture/Fixture.csproj" ReferenceOutputAssembly="false" /><ProjectReference Include="../src/Core/Core.csproj" />
 
 </ItemGroup></Project>
+

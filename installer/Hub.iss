@@ -44,10 +44,11 @@ Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: 
 [Code]
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 var
-  Previous: String;
+  Previous: Int64;
 begin
   Result := '';
-  if GetVersionNumbersString(ExpandConstant('{app}\app\JIT.Hub.exe'), Previous) then
-    if ComparePackedVersion(StrToVersion(Previous), StrToVersion('1.0.0.0')) > 0 then
+  if GetPackedVersion(ExpandConstant('{app}\app\JIT.Hub.exe'), Previous) then
+    if ComparePackedVersion(Previous, PackVersionComponents(1, 0, 0, 0)) > 0 then
       Result := 'A newer JIT HUB is installed.';
 end;
+

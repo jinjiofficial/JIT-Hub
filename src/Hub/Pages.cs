@@ -23,7 +23,7 @@ public partial class Shell {
  UI ProductRow(Item i,bool lib=false,bool notes=false){
   var p=i.P;var local=i.Local;
   var line=lib&&local!=null?local.Folder:p.Description[S.Language];
-  var info=Stack(Row(Label(p.Name,17,true),Label(lib&&local!=null?local.Version+(i.Update?"  →  "+Version(i):""):Version(i),13,false,Sub).Space(10)),
+  var info=Stack(Row(Label(p.Name,17,true),Label(lib&&local!=null?(local.Version=="Unknown"?T("unknown"):local.Version)+(i.Update?"  →  "+Version(i):""):Version(i),13,false,Sub).Space(10)),
     Label(line,14,false,Sub).Space(y:6));
   info.ToolTip=line;info.VerticalAlignment=V.Center;
   if(lib&&local!=null)info.Children.Add(Label(T(local.Managed?"managed":"external"),12,false,FocusInk).Space(y:5));
@@ -60,7 +60,7 @@ public partial class Shell {
   var cta=Btn(T("hero"),()=>Go(1),"arrow","primary");cta.HorizontalAlignment=H.Left;
   var name=Label("ONE HUB. EVERY JIT.",34,true,Brushes.White);
   hero.Children.Add(Stack(Label("JIT STUDIO",13,true,Cyan),name.Space(y:6),Label("Discover. Install. Update.",16,false,B("#D8D8D8")).Space(y:4),cta.Space(y:17)).Space(26,22));
-  Add(Box(hero,B("#101112"),0,12,false));
+  Add(Box(hero,B("#101112"),0,12,Dark));
   var stats=new UniformGrid{Columns=3};
   void Metric(string key,string icon,int? count,int target){
    var line=Row(Icon(icon,FocusInk,20).Space(r:12),Label(T(key),14,false,Sub));

@@ -48,14 +48,24 @@ public sealed class Installation(Store store){
  public static void Launch(Product p,Installed item){
   Trust.Normal(item.Exe);
   if(!p.Can("launch")||!File.Exists(item.Exe)||p.Executable!=Path.GetFileName(item.Exe))throw new IOException("missing");
-  if(item.Managed&&item.Hashes?.GetValueOrDefault(Path.GetRelativePath(item.Folder,item.Exe))!=Trust.Hash(item.Exe))throw new InvalidDataException("hash");
+  if(item.Managed){
+   if(item.Hashes==null||!item.Hashes.ContainsKey(Path.GetRelativePath(item.Folder,item.Exe)))throw new InvalidDataException("hash");
+   foreach(var (rel,digest) in item.Hashes){
+    var path=Trust.Child(item.Folder,rel);
+    if(!File.Exists(path)||Trust.Hash(path)!=digest)throw new InvalidDataException("hash");
+   }
+  }
   Process.Start(new ProcessStartInfo(item.Exe){UseShellExecute=true,WorkingDirectory=Path.GetDirectoryName(item.Exe)!});
  }
  public static void Validate(string exe,string version){
   if(!File.Exists(exe)||Sem.Read(VersionOf(exe)) is not {} current||current.CompareTo(Sem.Read(version))!=0)throw new InvalidDataException("version");
  }
  public async Task<Installed> Apply(Product p,Release release,Asset asset,string file,string install,Action<Stage> state,bool signed){
+  Trust.Source(p,release,asset);
   if(!signed&&!Trust.Pinned(p,release,asset))throw new InvalidDataException("signature");
+  return await ApplyVerified(p,release,asset,file,install,state,signed);
+ }
+ internal async Task<Installed> ApplyVerified(Product p,Release release,Asset asset,string file,string install,Action<Stage> state,bool signed){
   var all=Saved();var old=Find(p);
   if(old!=null&&(!Sem.Newer(release.Tag,old.Version)||!old.Managed&&p.DistributionType!="installer"))throw new InvalidOperationException("version");
   if(!p.Compatible()||!p.Can(old==null?"install":"update"))throw new InvalidOperationException("unsupported");
@@ -101,7 +111,7 @@ public sealed class Installation(Store store){
    all[p.Id]=result;store.Save(Record,all);
    return result;
   }catch{state(Stage.RollingBack);throw;}
-  finally{if(Directory.Exists(stage))Directory.Delete(stage,true);}
+  finally{if(Directory.Exists(stage))try{Directory.Delete(stage,true);}catch(IOException ex){store.Log("cleanup",ex);}}
  }
  public void Remove(Product p,Installed item){
   if(!p.Can("remove"))throw new InvalidOperationException("unsupported");
@@ -135,7 +145,7 @@ static class Fonts {
  public static Installed? External(Product p){
   using var key=Registry.CurrentUser.OpenSubKey(Key);
   if(key!=null)foreach(var name in key.GetValueNames().Where(x=>x.StartsWith("JIT Sans",StringComparison.OrdinalIgnoreCase))){
-   if(key.GetValue(name) is string path&&File.Exists(path))return new(p.Id,"Unknown",Path.GetDirectoryName(path)!,"",File.GetCreationTimeUtc(path),false);
+   if(key.GetValue(name) is string path&&File.Exists(path)&&Path.GetDirectoryName(path)==Folder)return new(p.Id,"Unknown",Folder,"",File.GetCreationTimeUtc(path),false);
   }return null;
  }
  public static Installed Install(Product p,string[] files,string tag,Installed? old){
@@ -172,3 +182,4 @@ static class Fonts {
   }Change();
  }
 }
+
