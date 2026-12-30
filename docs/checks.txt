@@ -1,0 +1,50 @@
+PASS 01 SemVer numeric
+PASS 02 build equality
+PASS 03 downgrade
+PASS 04 prerelease precedence
+PASS 05 invalid versions
+PASS 06 channels / drafts
+PASS 07 deleted release
+PASS 08 catalog schema
+PASS 09 repository allowlist
+PASS 10 unknown commands
+PASS 11 atomic replacement
+PASS 12 ETag 304
+PASS 13 API rate limit
+PASS 14 offline cache
+PASS 15 HTTPS
+PASS 16 URL scope
+PASS 17 redirect origin
+PASS 18 resume 206
+PASS 19 restart on 200
+PASS 20 cancel download
+PASS 21 reject corrupt asset
+PASS 22 Authenticode reject unsigned
+PASS 23 RSA-PSS valid
+PASS 24 manifest replay
+PASS 25 signature tamper
+PASS 26 ZIP ../escape
+PASS 27 ZIP /absolute
+PASS 28 ZIP x:stream
+PASS 29 ZIP CON
+PASS 30 ZIP sub/../../out
+PASS 31 ZIP link
+PASS 32 ZIP double
+PASS 33 portable install / detection
+PASS 34 version mismatch
+PASS 35 rollback after validation failure
+PASS 36 upgrade retains previous
+PASS 37 install downgrade blocked
+PASS 38 uninstall preserves data
+PASS 39 failed self-update
+PASS 40 restore after failed launch
+PASS 41 self swap
+PASS 42 power interruption recovery
+PASS 43 GitHub jit-vault v1.1.2
+PASS 44 GitHub jit-forge v1.0.0
+PASS 45 GitHub jit-notepad v1.0.0
+PASS 46 live download and PE version
+PASS 47 GitHub jit-pulse v1.0.0
+PASS 48 GitHub jit-sans v0.1.0
+PASS 49 GitHub jit-form v0.1.0
+Passed 49 checks

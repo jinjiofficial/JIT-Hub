@@ -1,0 +1,8 @@
+home-ko 1200x780 1 True True  6
+discover 1200x780 1 True True  6
+details 1200x780 1 True True  6
+settings 1200x780 1 True True  6
+dpi150 1800x1170 1 True True  6
+home-en 1200x780 1 False True  6
+narrow 880x630 1 False True  6
+idle 1.065% working set 200.2 MiB private 159.1 MiB CPUs 12

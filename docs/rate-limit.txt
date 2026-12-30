@@ -1,0 +1,7 @@
+home-ko 1200x780 1 True False rate 6
+discover 1200x780 1 True False rate 6
+details 1200x780 1 True False rate 6
+settings 1200x780 1 True False rate 6
+home-en 1200x780 1 False False rate 6
+narrow 880x630 1 False False rate 6
+idle 0.987% working set 200.7 MiB private 159.5 MiB CPUs 12

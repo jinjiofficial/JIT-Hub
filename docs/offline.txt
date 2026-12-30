@@ -1,0 +1,1 @@
+offline 1200x780 1 True False  6
