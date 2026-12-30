@@ -69,9 +69,12 @@ public static class Trust {
   var ptr=Marshal.AllocHGlobal(Marshal.SizeOf(info));Marshal.StructureToPtr(info,ptr,false);
   try{
    if(WinVerifyTrust(new(-1),ref g,new(){Info=ptr})!=0)throw new InvalidDataException("publisher");
-   using var cert=X509CertificateLoader.LoadCertificateFromFile(file);
+   #pragma warning disable SYSLIB0057 // Authenticode PE embedded signer, not a DER certificate file.
+   using var cert=X509Certificate.CreateFromSignedFile(file);
+#pragma warning restore SYSLIB0057
    if(!cert.GetCertHashString(HashAlgorithmName.SHA256).Equals(Keys.CertificateSha256,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("publisher");
   }finally{Marshal.DestroyStructure<Info>(ptr);Marshal.FreeHGlobal(ptr);}
  }
 }
+
 

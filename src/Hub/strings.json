@@ -1,0 +1,506 @@
+{
+ "home": [
+  "홈",
+  "Home"
+ ],
+ "search": [
+  "탐색",
+  "Discover"
+ ],
+ "library": [
+  "라이브러리",
+  "Library"
+ ],
+ "refresh": [
+  "업데이트",
+  "Updates"
+ ],
+ "download": [
+  "다운로드",
+  "Downloads"
+ ],
+ "settings": [
+  "설정",
+  "Settings"
+ ],
+ "information": [
+  "정보",
+  "About"
+ ],
+ "minimize": [
+  "최소화",
+  "Minimize"
+ ],
+ "maximize": [
+  "최대화",
+  "Maximize"
+ ],
+ "close": [
+  "닫기",
+  "Close"
+ ],
+ "restore": [
+  "복원",
+  "Restore"
+ ],
+ "check": [
+  "업데이트 확인",
+  "Check for updates"
+ ],
+ "now": [
+  "방금 확인",
+  "Checked just now"
+ ],
+ "online": [
+  "GitHub 연결됨",
+  "GitHub connected"
+ ],
+ "offline": [
+  "연결 확인 필요 · 저장된 정보",
+  "Offline or incomplete · Cached data"
+ ],
+ "Checking": [
+  "확인 중",
+  "Checking"
+ ],
+ "validation": [
+  "검증용 빌드",
+  "Validation build"
+ ],
+ "hero": [
+  "제품 둘러보기",
+  "Explore products"
+ ],
+ "products": [
+  "모든 제품",
+  "All products"
+ ],
+ "installed": [
+  "설치된 제품",
+  "Installed"
+ ],
+ "available": [
+  "업데이트 가능",
+  "Updates available"
+ ],
+ "transfers": [
+  "진행 중인 다운로드",
+  "Active downloads"
+ ],
+ "featured": [
+  "추천 제품",
+  "Featured products"
+ ],
+ "all": [
+  "전체 보기",
+  "View all"
+ ],
+ "recent": [
+  "최근 릴리스",
+  "Latest releases"
+ ],
+ "recentInstall": [
+  "최근 설치",
+  "Recently installed"
+ ],
+ "empty": [
+  "아직 설치한 제품이 없습니다.",
+  "No software installed yet."
+ ],
+ "none": [
+  "검색 결과가 없습니다.",
+  "No results found."
+ ],
+ "filter": [
+  "전체",
+  "All"
+ ],
+ "applications": [
+  "애플리케이션",
+  "Applications"
+ ],
+ "developer": [
+  "개발 도구",
+  "Developer tools"
+ ],
+ "typography": [
+  "서체",
+  "Typography"
+ ],
+ "design": [
+  "디자인 시스템",
+  "Design systems"
+ ],
+ "find": [
+  "제품 검색",
+  "Search products"
+ ],
+ "details": [
+  "상세 정보",
+  "Details"
+ ],
+ "install": [
+  "설치",
+  "Install"
+ ],
+ "save": [
+  "다운로드",
+  "Download"
+ ],
+ "launch": [
+  "실행",
+  "Launch"
+ ],
+ "update": [
+  "업데이트",
+  "Update"
+ ],
+ "updateAll": [
+  "모두 업데이트",
+  "Update all"
+ ],
+ "folder": [
+  "폴더 열기",
+  "Open folder"
+ ],
+ "remove": [
+  "제거",
+  "Uninstall"
+ ],
+ "removeQ": [
+  "관리하는 제품 파일을 제거할까요? 변경된 파일과 사용자 데이터는 보존합니다.",
+  "Remove managed software? Modified files and user data will be kept."
+ ],
+ "docs": [
+  "문서 보기",
+  "Documentation"
+ ],
+ "release": [
+  "릴리스",
+  "Release"
+ ],
+ "notes": [
+  "변경 사항",
+  "Release notes"
+ ],
+ "history": [
+  "작업 기록",
+  "Activity history"
+ ],
+ "unknown": [
+  "확인 불가",
+  "Unknown"
+ ],
+ "external": [
+  "외부 설치",
+  "External install"
+ ],
+ "managed": [
+  "관리 중",
+  "Managed"
+ ],
+ "missing": [
+  "파일 또는 릴리스가 없습니다.",
+  "Missing file or release."
+ ],
+ "unsupported": [
+  "이 Windows 버전에서 지원되지 않습니다.",
+  "Unsupported Windows version."
+ ],
+ "ready": [
+  "모두 최신 상태입니다.",
+  "ALL UP TO DATE."
+ ],
+ "partial": [
+  "모든 버전을 확인하지 못했습니다.",
+  "Some versions could not be checked."
+ ],
+ "noJobs": [
+  "다운로드 대기열이 비어 있습니다.",
+  "Your download queue is empty."
+ ],
+ "pause": [
+  "일시정지",
+  "Pause"
+ ],
+ "resume": [
+  "재개",
+  "Resume"
+ ],
+ "retry": [
+  "다시 시도",
+  "Retry"
+ ],
+ "cancel": [
+  "취소",
+  "Cancel"
+ ],
+ "confirm": [
+  "계속",
+  "Continue"
+ ],
+ "ask": [
+  "다음 제품을 설치할까요?",
+  "Install this release?"
+ ],
+ "unsigned": [
+  "게시자 서명 없음 · 검토한 고정 해시와 일치합니다. 출처를 신뢰하는 경우에만 진행하세요.",
+  "No verified publisher signature. The reviewed hash matches. Proceed only if you trust the source."
+ ],
+ "lockInfo": [
+  "서명 검증을 마칠 수 없어 설치가 제한됩니다. 다운로드만 가능합니다.",
+  "Publisher verification unavailable. Download only."
+ ],
+ "manual": [
+  "GitHub 해시 확인 후 저장합니다. 게시자 서명을 보증하지 않습니다.",
+  "Downloads check the GitHub hash. Publisher identity is not guaranteed."
+ ],
+ "verified": [
+  "배포 매니페스트 서명을 확인했습니다.",
+  "Manifest signature verified."
+ ],
+ "Queued": [
+  "대기 중",
+  "Queued"
+ ],
+ "Downloading": [
+  "다운로드 중",
+  "Downloading"
+ ],
+ "Paused": [
+  "일시정지됨",
+  "Paused"
+ ],
+ "Verifying": [
+  "검증 중",
+  "Verifying"
+ ],
+ "AwaitingConfirmation": [
+  "승인 대기 중",
+  "Awaiting confirmation"
+ ],
+ "Installing": [
+  "설치 중",
+  "Installing"
+ ],
+ "Validating": [
+  "설치 확인 중",
+  "Validating"
+ ],
+ "Completed": [
+  "완료",
+  "Completed"
+ ],
+ "Cancelled": [
+  "취소됨",
+  "Cancelled"
+ ],
+ "Failed": [
+  "실패",
+  "Failed"
+ ],
+ "RollingBack": [
+  "복구 중",
+  "Rolling back"
+ ],
+ "RecoveryRequired": [
+  "복구 필요 · 설치 폴더와 로그를 확인한 후 공식 설치 프로그램으로 복구하세요.",
+  "Recovery needed. Check the folder and logs, then repair with the official installer."
+ ],
+ "left": [
+  "초 남음",
+  "s remaining"
+ ],
+ "prefs": [
+  "화면 및 언어",
+  "Appearance and language"
+ ],
+ "language": [
+  "언어",
+  "Language"
+ ],
+ "theme": [
+  "테마",
+  "Theme"
+ ],
+ "system": [
+  "시스템",
+  "System"
+ ],
+ "light": [
+  "라이트",
+  "Light"
+ ],
+ "dark": [
+  "다크",
+  "Dark"
+ ],
+ "accent": [
+  "강조색",
+  "Accent"
+ ],
+ "motion": [
+  "애니메이션",
+  "Animations"
+ ],
+ "auto": [
+  "서명된 제품 자동 업데이트",
+  "Auto-update signed products"
+ ],
+ "notify": [
+  "앱 내 업데이트 알림",
+  "In-app update alerts"
+ ],
+ "preview": [
+  "프리릴리스 포함",
+  "Include prereleases"
+ ],
+ "interval": [
+  "확인 주기 (시간)",
+  "Check interval (hours)"
+ ],
+ "paths": [
+  "설치 및 저장 공간",
+  "Installation and storage"
+ ],
+ "startup": [
+  "Windows 시작 시 실행",
+  "Start with Windows"
+ ],
+ "installPath": [
+  "기본 설치 경로",
+  "Installation folder"
+ ],
+ "downloadPath": [
+  "다운로드 경로",
+  "Download folder"
+ ],
+ "clear": [
+  "임시 캐시 삭제",
+  "Clear partial files"
+ ],
+ "logs": [
+  "로그 열기",
+  "Open logs"
+ ],
+ "choose": [
+  "변경",
+  "Change"
+ ],
+ "updatesFound": [
+  "새 업데이트가 있습니다.",
+  "Updates available."
+ ],
+ "autoInfo": [
+  "운영 서명 키가 없어 자동 및 자체 업데이트가 잠겨 있습니다.",
+  "Automatic and self-updates require production signing keys."
+ ],
+ "autoEach": [
+  "제품별 자동 업데이트",
+  "Per-product automatic updates"
+ ],
+ "website": [
+  "공식 홈페이지",
+  "Studio website"
+ ],
+ "license": [
+  "라이선스 및 오픈소스",
+  "License and open source"
+ ],
+ "terms": [
+  "JIT HUB · 검증용 소프트웨어. JIT STUDIO의 모든 권리 보유.",
+  "JIT HUB · Validation software. All rights reserved by JIT STUDIO."
+ ],
+ "privacy": [
+  "계정이나 추적 없이 설정과 설치 기록을 이 기기에 보관합니다. 카탈로그와 릴리스 확인 시 GitHub에 연결합니다.",
+  "Preferences and installation history stay on this device. No account or tracking. Catalog and release checks connect to GitHub."
+ ],
+ "network": [
+  "네트워크 연결을 확인하세요.",
+  "Check your connection."
+ ],
+ "rate": [
+  "GitHub 요청 한도에 도달했습니다. 나중에 다시 시도하세요.",
+  "GitHub request limit reached. Try again later."
+ ],
+ "failure": [
+  "작업이 실패했습니다. 경로, 여유 공간과 로그를 확인하세요.",
+  "Operation failed. Check the path, free space and logs."
+ ],
+ "source": [
+  "공식 배포 출처를 확인할 수 없습니다.",
+  "Untrusted download source."
+ ],
+ "hash": [
+  "파일 크기 또는 SHA-256이 일치하지 않습니다.",
+  "File size or SHA-256 mismatch."
+ ],
+ "font": [
+  "글꼴 등록을 확인할 수 없습니다.",
+  "Font registration failed."
+ ],
+ "archive": [
+  "안전하지 않은 압축 파일입니다.",
+  "Unsafe archive."
+ ],
+ "range": [
+  "잘못된 응답 범위입니다. 임시 캐시를 지우세요.",
+  "Invalid range response. Clear partial files."
+ ],
+ "publisher": [
+  "게시자 인증서가 유효하지 않습니다.",
+  "Publisher certificate rejected."
+ ],
+ "signature": [
+  "매니페스트 서명이 필요합니다.",
+  "Valid signed metadata required."
+ ],
+ "path": [
+  "허용되지 않은 경로입니다.",
+  "Path rejected."
+ ],
+ "version": [
+  "버전을 확인할 수 없거나 다운그레이드입니다.",
+  "Version mismatch or downgrade."
+ ],
+ "denied": [
+  "접근 권한이 없습니다.",
+  "Access denied."
+ ],
+ "running": [
+  "작업을 완료하거나 프로그램을 닫은 후 다시 시도하세요.",
+  "Wait for current tasks or close the product first."
+ ],
+ "installer": [
+  "설치 프로그램에서 설치를 확인하지 못했습니다.",
+  "Installer did not complete successfully."
+ ],
+ "occupied": [
+  "이미 파일이 있습니다. 다른 폴더를 선택하세요.",
+  "File exists. Choose another folder."
+ ],
+ "fontNote": [
+  "릴리스 0.1.0은 영문판입니다. 앱 내장 한글판 0.2.0은 저장소에서 제공합니다.",
+  "Release 0.1.0 is Latin. The bundled Korean 0.2.0 comes from the repository."
+ ],
+ "wait": [
+  "설치 중에는 종료할 수 없습니다.",
+  "Please wait for installation to finish."
+ ],
+ "status": [
+  "상태",
+  "Status"
+ ],
+ "noRelease": [
+  "공개 릴리스 없음",
+  "No public release"
+ ],
+ "open": [
+  "열기",
+  "Open"
+ ],
+ "back": [
+  "뒤로",
+  "Back"
+ ]
+}

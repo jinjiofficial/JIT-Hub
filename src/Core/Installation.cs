@@ -55,6 +55,7 @@ public sealed class Installation(Store store){
   if(!File.Exists(exe)||Sem.Read(VersionOf(exe)) is not {} current||current.CompareTo(Sem.Read(version))!=0)throw new InvalidDataException("version");
  }
  public async Task<Installed> Apply(Product p,Release release,Asset asset,string file,string install,Action<Stage> state,bool signed){
+  if(!signed&&!Trust.Pinned(p,release,asset))throw new InvalidDataException("signature");
   var all=Saved();var old=Find(p);
   if(old!=null&&(!Sem.Newer(release.Tag,old.Version)||!old.Managed&&p.DistributionType!="installer"))throw new InvalidOperationException("version");
   if(!p.Compatible()||!p.Can(old==null?"install":"update"))throw new InvalidOperationException("unsupported");
@@ -96,8 +97,8 @@ public sealed class Installation(Store store){
     result=new(p.Id,release.Tag,dest,Trust.Child(dest,relative),DateTimeOffset.Now,true,hashes);
     Validate(result.Exe,release.Tag);
    }
-   all[p.Id]=result;store.Save(Record,all);
    if(old!=null)store.Save("recovery/"+p.Id+".json",old);
+   all[p.Id]=result;store.Save(Record,all);
    return result;
   }catch{state(Stage.RollingBack);throw;}
   finally{if(Directory.Exists(stage))Directory.Delete(stage,true);}

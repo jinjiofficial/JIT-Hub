@@ -1,0 +1,7 @@
+JIT HUB · 1.0.0-validation.1
+검증용 미서명 빌드입니다. 전체 압축을 풀고 JIT.Hub.Updater.exe를 실행하세요.
+앱을 직접 시작하려면 app\JIT.Hub.exe를 사용하세요.
+기본 설치 폴더와 다운로드 폴더는 설정에서 변경할 수 있습니다.
+관리 정보는 %LOCALAPPDATA%\JIT STUDIO\JIT HUB에 저장됩니다.
+Unsigned validation build. Extract the entire ZIP, then launch JIT.Hub.Updater.exe.
+For direct startup use app\JIT.Hub.exe. Updates require trusted production signatures.

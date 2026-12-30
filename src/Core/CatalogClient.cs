@@ -10,7 +10,7 @@ public sealed class CatalogClient(Store store,HttpClient http){
   http.DefaultRequestHeaders.UserAgent.ParseAdd("JIT-Hub/1.0");return http;
  }
  public static string Api(Product p)=>"https://api.github.com/repos/"+p.Repository+"/releases?per_page=100";
- public T? Cached<T>(string name,Func<string,T> parse) where T:class{
+ public T? Cached<T>(string name,Func<string,T> parse) where T:class?{
   try{return parse(store.Load(name,new Cache(null,"")).Body);}catch{return null;}
  }
  public async Task<T> Fetch<T>(string name,string url,Func<string,T> parse,CancellationToken token=default){
@@ -57,3 +57,4 @@ public sealed class CatalogClient(Store store,HttpClient http){
  public static string Key(Product p)=>"release-cache/"+p.Id+".json";
  public Task<Release?> Get(Product p,bool preview)=>Fetch(Key(p),Api(p),s=>Latest(s,preview));
 }
+
