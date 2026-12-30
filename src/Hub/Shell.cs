@@ -26,14 +26,18 @@ public static class Program
         if (!first) return;
         var root = test ? Path.Combine(Environment.CurrentDirectory, "smoke") : Data.Base;
         var app = new Application();
-        app.DispatcherUnhandledException += (s, e) => { new Store(root).Log("UI", e.Exception); if (test) { File.WriteAllText(Path.Combine(root, "fail.txt"), e.Exception.ToString()); Environment.Exit(3); } e.Handled = true; MessageBox.Show("JIT HUB · " + HubViewModel.Reason(e.Exception)); };
+        app.DispatcherUnhandledException += (s, e) => { new Store(root).Log("UI", e.Exception); if (test) { File.WriteAllText(Path.Combine(root, "fail.txt"), e.Exception.ToString()); Environment.Exit(3); } e.Handled = true; MessageBox.Show("JIT HUB · " + T(HubViewModel.Reason(e.Exception))); };
         try
         {
             var vm = new HubViewModel(root, args.Contains("--offline"));
             var window = new Shell(vm);
             window.Loaded += async (_, _) =>
             {
-                if (args is ["--updated"]) Store.Write(Trust.Child(Directory.GetParent(Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory))!.FullName, ".hub-ready"), "ok");
+                if (args is ["--updated"])
+                {
+                    var parent = Directory.GetParent(Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory))!.FullName;
+                    if (File.Exists(Trust.Child(parent, ".hub-pending"))) Store.Write(Trust.Child(parent, ".hub-ready"), "ok");
+                }
                 await vm.Refresh();
                 if (test) await window.Capture(root);
             };
@@ -134,7 +138,7 @@ public partial class Shell : Window
     readonly DispatcherTimer timer = new(), toastTimer = new() { Interval = TimeSpan.FromSeconds(4) };
     readonly Grid root = new(); readonly Border notice = new() { VerticalAlignment = V.Bottom, HorizontalAlignment = H.Right, Margin = new(24), Visibility = Visibility.Collapsed };
     readonly string[] nav = ["home", "search", "library", "refresh", "download", "settings", "information"];
-    int index; string? detail; string query = "", category = "filter"; bool captured;
+    int index; string? detail; string query = "", category = "filter"; bool captured, restarting;
     StackPanel body = new(); ScrollViewer scroll = new(); Settings S => vm.S;
     public Shell(HubViewModel model)
     {
@@ -144,12 +148,12 @@ public partial class Shell : Window
         WindowStartupLocation = WindowStartupLocation.CenterScreen; UseLayoutRounding = true;
         WindowChrome.SetWindowChrome(this, new() { CaptionHeight = 36, CornerRadius = new(0), ResizeBorderThickness = new(6), GlassFrameThickness = new(0), UseAeroCaptionButtons = false });
         Content = root;
-        vm.Changed += () => Draw(false); vm.Progress += MeterChanged; vm.Notice += Toast; vm.Quit += () => Application.Current.Shutdown();
+        vm.Changed += () => Draw(false); vm.Progress += MeterChanged; vm.Notice += Toast; vm.Quit += () => { restarting = true; Application.Current.Shutdown(); };
         vm.Confirm = j => Ask(T("ask") + "\n\n" + j.Item.P.Name + "   " + j.Release.Tag + "    " + Size(j.Asset.Size) + "\n" + j.Item.P.Repository + "\n\n" + (Trust.Keys.PublicKey == "" ? T("unsigned") : T("verified")) + "\n\n" + j.Asset.Digest);
         timer.Interval = TimeSpan.FromHours(Math.Clamp(S.Interval, 1, 168)); timer.Tick += async (_, _) => await vm.Refresh(); timer.Start();
         toastTimer.Tick += (_, _) => { notice.Visibility = Visibility.Collapsed; toastTimer.Stop(); };
         SystemEvents.UserPreferenceChanged += (_, _) => Dispatcher.InvokeAsync(() => Draw(false));
-        Closing += (_, e) => { if (vm.Jobs.Any(x => x.State is Stage.Installing or Stage.Validating)) { Toast("wait"); e.Cancel = true; } };
+        Closing += (_, e) => { if (!restarting && vm.Jobs.Any(x => x.State is Stage.Installing or Stage.Validating)) { Toast("wait"); e.Cancel = true; } };
         PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape && detail != null) Go(index); if (e.Key == Key.F5) _ = vm.Refresh(); };
         Draw();
     }

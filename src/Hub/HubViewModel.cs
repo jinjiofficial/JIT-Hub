@@ -13,7 +13,8 @@ public class Item(Product product)
     public Asset? Asset => Remote?.Match(P);
     public bool Update => Fresh && Local != null && Sem.Newer(Remote?.Tag, Local.Version);
     public bool Reviewed => Remote != null && Asset != null && Trust.Pinned(P, Remote, Asset);
-    public bool Installable => P.Compatible() && P.Can(Local == null ? "install" : "update") && (Local == null || Update && (Local.Managed || P.DistributionType == "installer")) &&
+    public Stage Status => !Fresh ? Stage.Idle : Update ? Stage.UpdateAvailable : Stage.Completed;
+    public bool Installable => Fresh && P.Compatible() && P.Can(Local == null ? "install" : "update") && (Local == null || Update && (Local.Managed || P.DistributionType == "installer")) &&
     (Trust.Keys.PublicKey != "" || Reviewed && P.DistributionType is "portable" or "font");
 }
 public class Job(Item item, bool download, bool automatic)
@@ -92,7 +93,7 @@ public sealed class HubViewModel
     }
     public async Task Refresh()
     {
-        if (Checking || Jobs.Any(j => j.Active)) return;
+        if (Checking || Running || Jobs.Any(j => j.Active)) return;
         Checking = true; Issue = null; Online = false;
         foreach (var i in Items.Append(Self)) i.Fresh = false;
         Changed?.Invoke();
@@ -120,6 +121,7 @@ public sealed class HubViewModel
                 await Task.WhenAll(Items.Append(Self).Select(async i =>
                 {
                     await limit.WaitAsync();
+                    if (Issue == "rate") { limit.Release(); return; }
                     try
                     {
                         var r = await client.Get(i.P, S.Preview);
@@ -142,9 +144,14 @@ public sealed class HubViewModel
     public Task Launch(Item i) => Task.Run(() => Installation.Launch(i.P, i.Local!));
     public async Task Remove(Item i)
     {
-        if (Running) return;
-        await Task.Run(() => manager.Remove(i.P, i.Local!));
-        i.Local = manager.Find(i.P); Changed?.Invoke();
+        if (Running || Checking || Jobs.Any(j => j.Active)) throw new IOException("running");
+        Running = true;
+        try
+        {
+            await Task.Run(() => manager.Remove(i.P, i.Local!));
+            i.Local = await Task.Run(() => manager.Find(i.P));
+        }
+        finally { Running = false; Changed?.Invoke(); _ = Pump(); }
     }
     public void Clear()
     {
@@ -196,10 +203,10 @@ public sealed class HubViewModel
                         if (!j.Automatic) { Move(Stage.AwaitingConfirmation); if (!Confirm(j)) { Move(Stage.Cancelled); continue; } }
                         if (p.Repository == Data.Repo)
                         {
-                            SelfUpdate.Schedule(part, r, a, proof.bytes!, proof.signature!); Quit?.Invoke(); return;
+                            await Task.Run(() => SelfUpdate.Schedule(part, r, a, proof.bytes!, proof.signature!)); j.State = Stage.Installing; Quit?.Invoke(); return;
                         }
                         var file = part;
-                        if (p.DistributionType == "installer") file = Downloads.Export(part, root, a);
+                        if (p.DistributionType == "installer") file = await Task.Run(() => Downloads.Export(part, root, a));
                         i.Local = await Task.Run(() => manager.Apply(p, r, a, file, S.Install, Move, signed));
                         j.Output = i.Local.Folder; Move(Stage.Completed);
                         if (file == part) try { File.Delete(part); } catch (IOException e) { store.Log("cleanup", e); }
@@ -210,7 +217,7 @@ public sealed class HubViewModel
                 finally
                 {
                     j.InFlight = false;
-                    if (j.State != Stage.Paused)
+                    if (j.State is not (Stage.Paused or Stage.Installing))
                     {
                         History.Insert(0, new(p.Name, from, r.Tag, DateTimeOffset.Now, j.State, j.Error));
                         History = History.Take(150).ToList(); store.Save("update-history.json", History);

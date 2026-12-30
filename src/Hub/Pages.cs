@@ -19,7 +19,7 @@ public partial class Shell
     {
         var p = i.P;
         if (vm.Jobs.FirstOrDefault(j => j.Item.P.Id == p.Id && j.Active) is { } j) return Btn(T(j.State.ToString()), () => Go(4), "download");
-        if (!export && i.Local != null && !i.Update && p.Can("launch")) return Btn(T("launch"), () => Run(() => vm.Launch(i)), "play", "primary");
+        if (!export && i.Local != null && (!i.Update || !i.Installable) && p.Can("launch")) return Btn(T("launch"), () => Run(() => vm.Launch(i)), "play", "primary");
         if (!export && i.Installable && i.Asset != null) return Btn(T(i.Update ? "update" : "install"), () => { vm.Queue(i); Go(4); }, "download", "primary");
         if (p.Can("download") && i.Asset != null && i.Fresh) return Btn(T("save"), () => { vm.Queue(i, true); Go(4); }, "download");
         return Link(T("docs"), p.Web());
@@ -141,7 +141,7 @@ public partial class Shell
         Add(Split(Row(Badge(i, 60).Space(r: 16), Stack(Label(p.Name, 26, true), Label(T(p.Category) + "  /  " + p.License, 14, false, Sub).Space(y: 6))), ActionFor(i)));
         Add(Paragraph(p.Description[S.Language], 17).Space(y: 18));
         if (!p.Compatible()) Add(Paragraph(T("unsupported")));
-        if (i.Asset != null && p.Can("install") && i.Local == null && !i.Installable) Add(Paragraph(T("lockInfo")).Space(y: 12));
+        if (i.Fresh && i.Asset != null && p.Can("install") && i.Local == null && !i.Installable) Add(Paragraph(T("lockInfo")).Space(y: 12));
         if (p.DistributionType == "font") Add(Paragraph("Light   Regular   Medium   SemiBold   Bold   Black\n" + T("fontNote")).Space(y: 12));
         if (i.Local is { } x)
         {
@@ -150,7 +150,8 @@ public partial class Shell
             if (p.Can("remove")) actions.Children.Add(RemoveButton(i, false).Space(8)); Add(actions.Space(y: 12));
         }
         var links = Row(Link(T("docs"), p.Web()), Link(T("release"), p.Web() + "/releases"));
-        if (i.Installable && i.Fresh && i.Asset != null) links.Children.Add(ActionFor(i, true));
+        if (i.Local != null && p.Can("launch") && i.Update && i.Installable) links.Children.Add(Btn(T("launch"), () => Run(() => vm.Launch(i)), "play"));
+        if ((i.Installable || i.Local != null) && i.Fresh && i.Asset != null) links.Children.Add(ActionFor(i, true));
         Add(links.Space(y: 18)); Add(Paragraph(T("manual"), 13));
         if (i.Remote is { } r)
         {

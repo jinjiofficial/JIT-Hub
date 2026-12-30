@@ -18,9 +18,40 @@ public partial class Shell
         }
         void Toggle(string key, bool value, Action<bool> apply, bool enabled = true)
         {
-            var b = new CheckBox { IsChecked = value, IsEnabled = enabled, LayoutTransform = new ScaleTransform(1.28, 1.28), VerticalAlignment = V.Center };
+            var b = new CheckBox
+            {
+                IsChecked = value,
+                IsEnabled = enabled,
+                Width = 44,
+                Height = 26,
+                Cursor = Cursors.Hand,
+                VerticalAlignment = V.Center
+            };
+            b.Template = (ControlTemplate)System.Windows.Markup.XamlReader.Parse("""
+             <ControlTemplate xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" TargetType="CheckBox">
+              <Border CornerRadius="12" BorderThickness="2" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}">
+               <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
+              </Border>
+              <ControlTemplate.Triggers>
+               <Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="BorderBrush" Value="#06B6D4"/></Trigger>
+               <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.55"/></Trigger>
+              </ControlTemplate.Triggers>
+             </ControlTemplate>
+             """);
+            var move = new TranslateTransform(value ? 18 : 0, 0);
+            var knob = Box(value ? Icon("check", B("#101112"), 12) : new Border(), value ? Brushes.White : Base, 2, 9, false).Space(3);
+            knob.Width = knob.Height = 16; knob.RenderTransform = move; b.Content = knob;
+            b.Background = value ? Cyan : B("#858A90");
+            b.BorderBrush = Brushes.Transparent;
             AutomationProperties.SetName(b, T(key));
-            b.Click += (_, _) => Safe(() => { apply(b.IsChecked == true); vm.Save(); Draw(false); });
+            b.Click += async (_, _) =>
+            {
+                var next = b.IsChecked == true;
+                Tween(move, TranslateTransform.XProperty, move.X, next ? 18 : 0, 180);
+                b.Background = next ? Cyan : B("#858A90");
+                if (Animate) await Task.Delay(180);
+                Safe(() => { apply(next); vm.Save(); Draw(false); });
+            };
             LineItem(key, b.Space(0, 5, 6, 5));
         }
         Section("prefs");
@@ -72,10 +103,21 @@ public partial class Shell
     {
         if (captured) return; captured = true;
         var log = new List<string>();
+        static IEnumerable<DependencyObject> Controls(DependencyObject p)
+        {
+            for (int k = 0; k < VisualTreeHelper.GetChildrenCount(p); k++)
+            {
+                var c = VisualTreeHelper.GetChild(p, k); yield return c;
+                foreach (var node in Controls(c)) yield return node;
+            }
+        }
         async Task Shot(string name)
         {
             await Task.Delay(520); UpdateLayout();
-            var bmp = new RenderTargetBitmap((int)root.ActualWidth, (int)root.ActualHeight, 96, 96, PixelFormats.Pbgra32); bmp.Render(root);
+            var controls = Controls(root).Where(x => x is Button or CheckBox or TextBox).ToArray();
+            if (controls.Length < 7 || controls.Any(x => string.IsNullOrWhiteSpace(AutomationProperties.GetName(x)))) throw new InvalidDataException("Automation name");
+            var dpi = name == "dpi150" ? 144 : 96;
+            var bmp = new RenderTargetBitmap((int)(root.ActualWidth * dpi / 96), (int)(root.ActualHeight * dpi / 96), dpi, dpi, PixelFormats.Pbgra32); bmp.Render(root);
             var enc = new PngBitmapEncoder(); enc.Frames.Add(BitmapFrame.Create(bmp));
             using var file = File.Create(Path.Combine(folder, name + ".png")); enc.Save(file);
             log.Add($"{name} {bmp.PixelWidth}x{bmp.PixelHeight} {VisualTreeHelper.GetDpi(root).PixelsPerDip} {Animate} {vm.Online} {vm.Issue} {vm.Items.Count(i => i.Remote != null)}");
@@ -83,7 +125,7 @@ public partial class Shell
         S.Theme = 2; Go(0); await Shot(vm.Offline ? "offline" : "home-ko");
         if (!vm.Offline)
         {
-            Go(1); await Shot("discover"); Go(1, vm.Items[0].P.Id); await Shot("details"); Go(2); Go(3); Go(4); Go(5); await Shot("settings"); Go(6);
+            Go(1); await Shot("discover"); Go(1, vm.Items[0].P.Id); await Shot("details"); Go(2); Go(3); Go(4); Go(5); await Shot("settings"); Go(6); await Shot("dpi150");
             S.Language = "en"; S.Theme = 1; S.Motion = false; Go(0); await Shot("home-en");
             Width = 880; Height = 630; Go(1); await Shot("narrow"); Width = 1200; Height = 780; S.Language = "ko"; S.Theme = 2; Go(0);
             await Task.Delay(1200); GC.Collect(); var proc = Process.GetCurrentProcess(); var start = proc.TotalProcessorTime; var clock = Stopwatch.StartNew();

@@ -17,6 +17,9 @@ foreach($d in $layout,$dist){
 Invoke-Checked dotnet @('publish','src/Hub','-r','win-x64','--self-contained','-c','Release','-o',"$layout\app",'-p:DebugType=None')
 Invoke-Checked dotnet @('publish','src/Updater','-r','win-x64','--self-contained','-c','Release','-o',"$layout",'-p:PublishSingleFile=true','-p:IncludeNativeLibrariesForSelfExtract=true','-p:EnableCompressionInSingleFile=true','-p:DebugType=None')
 Copy-Item assets/fonts/OFL.txt $layout
+$runtime=Split-Path (Get-Command dotnet).Source
+Copy-Item "$runtime\LICENSE.txt" "$layout\DOTNET-LICENSE.txt"
+Copy-Item "$runtime\ThirdPartyNotices.txt" "$layout\DOTNET-ThirdPartyNotices.txt"
 Copy-Item site/form/LICENSE "$layout\JIT-FORM-LICENSE.txt"
 if(Test-Path LICENSE){Copy-Item LICENSE $layout}
 if(Test-Path docs/PORTABLE.txt){Copy-Item docs/PORTABLE.txt $layout}
