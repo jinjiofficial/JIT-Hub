@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Windows용 JIT STUDIO 통합 소프트웨어 관리 앱. Discover. Install. Update.">
+<meta name="referrer" content="no-referrer">
+<title>JIT HUB — ONE HUB. EVERY JIT.</title>
+<link rel="icon" href="hub-dark.svg"><link rel="stylesheet" href="form/ui.css"><link rel="stylesheet" href="hub.css">
+<script src="hub.js" defer></script></head>
+<body class="jf">
+<header><nav><a href="./"><img src="wordmark-dark.svg" alt="JIT HUB" width="132"></a><div><a href="#products" data-en="Products">지원 제품</a><a href="#security" data-en="Security">보안</a><a href="https://github.com/jinjiofficial/JIT-Hub">GitHub ↗</a><button class="btn secondary" id="lang">EN</button></div></nav></header>
+<main>
+<section class="hero">
+<div class="eyebrow">JIT STUDIO &nbsp; / &nbsp; WINDOWS x64</div>
+<h1>ONE HUB.<br>EVERY JIT.</h1>
+<p class="tag">Discover. Install. Update.</p>
+<p data-en="Explore JIT STUDIO products, manage local installs and check releases in one Windows app.">JIT STUDIO 제품을 한곳에서 찾고, 설치한 앱과 새 버전을 관리하세요.</p>
+<div class="actions"><a href="#release" class="btn primary" data-en="Download options ↓">다운로드 안내 ↓</a><a href="https://github.com/jinjiofficial/JIT-Hub" class="btn secondary" data-en="Source code ↗">소스 코드 ↗</a></div>
+<figure><img id="shot" width="1200" height="780" src="home-ko.png" alt="JIT HUB 홈" data-alt="JIT HUB Home"></figure>
+</section>
+<section id="products"><div class="eyebrow">01 &nbsp; / &nbsp; CATALOG</div><h2 data-en="Your JIT software">지원 제품</h2>
+<p data-en="The Hub reads each product’s public GitHub releases. Select a product to visit its official repository.">각 제품의 GitHub 릴리스를 확인합니다. 제품을 선택하면 공식 저장소가 열립니다.</p>
+<div class="grid">
+<a href="https://github.com/jinjiofficial/JIT-Vault"><b>JIT VAULT ↗</b><span data-en="Password manager · Portable EXE">비밀번호 관리 · 포터블 EXE</span></a>
+<a href="https://github.com/jinjiofficial/JIT-Forge"><b>JIT FORGE ↗</b><span data-en="Installer builder · Download only">설치 파일 제작 · 다운로드 전용</span></a>
+<a href="https://github.com/jinjiofficial/JIT-NOTEPAD"><b>JIT NOTEPAD ↗</b><span data-en="Text editor · Portable EXE">텍스트 편집기 · 포터블 EXE</span></a>
+<a href="https://github.com/jinjiofficial/JIT-Pulse"><b>JIT PULSE ↗</b><span data-en="Hardware monitor · Windows 11 ZIP">하드웨어 모니터 · Windows 11 ZIP</span></a>
+<a href="https://github.com/jinjiofficial/JIT-Sans"><b>JIT SANS ↗</b><span data-en="Desktop fonts · Latin release">데스크톱 서체 · 영문 릴리스</span></a>
+<a href="https://github.com/jinjiofficial/JIT-Form"><b>JIT FORM ↗</b><span data-en="Design system · Library and docs">디자인 시스템 · 라이브러리와 문서</span></a>
+</div></section>
+<section><div class="eyebrow">02 &nbsp; / &nbsp; WORKFLOW</div><h2 data-en="From download to launch">다운로드부터 실행까지</h2>
+<div class="cols"><article><h3 data-en="Resume downloads">이어받기</h3><p data-en="Pause transfers, check progress and resume on supported servers.">진행률과 속도를 확인하고, 서버가 지원하면 중단한 지점부터 다시 받으세요.</p></article>
+<article><h3 data-en="Keep the previous version">이전 버전 보존</h3><p data-en="Portable updates use separate directories. The Hub checks the new executable before switching.">포터블 앱 업데이트 시 새 폴더에서 실행 파일을 검증한 뒤 관리 경로를 바꿉니다.</p></article>
+<article><h3 data-en="Work offline">오프라인 실행</h3><p data-en="Launch managed apps and browse local history even without a network connection.">연결이 끊겨도 설치한 앱을 실행하고 저장된 제품 정보와 기록을 확인하세요.</p></article></div></section>
+<section id="release"><div class="eyebrow">03 &nbsp; / &nbsp; WINDOWS x64</div><h2 data-en="Download">다운로드</h2>
+<p data-en="Windows 10 (build 19041+) or Windows 11 x64. The .NET 10 runtime is included.">Windows 10 빌드 19041 이상 또는 Windows 11 x64가 필요합니다. .NET 10 런타임이 포함되어 있습니다.</p>
+<p id="latest" role="status"></p><div class="actions" id="assets"></div>
+<p><a href="https://github.com/jinjiofficial/JIT-Hub/releases" data-en="All releases ↗">전체 릴리스 ↗</a> &nbsp; · &nbsp; <a href="https://github.com/jinjiofficial/JIT-Hub/blob/main/CHANGELOG.md" data-en="Changelog ↗">변경 기록 ↗</a></p>
+</section>
+<section id="security"><div class="eyebrow">04 &nbsp; / &nbsp; SECURITY</div><h2 data-en="Security and privacy">보안 및 개인정보 보호</h2>
+<p data-en="Validation builds are unsigned. SHA-256 checks file integrity only. Automatic installation of unsigned installers and self-updates are disabled. Keep Windows security features enabled.">검증용 빌드는 미서명입니다. SHA-256은 파일 무결성만 확인합니다. 미서명 설치 프로그램의 자동 실행과 자체 업데이트는 차단됩니다. Windows 보안 기능을 유지하세요.</p>
+<p data-en="Preferences and history stay on your PC. Catalog and release requests go to GitHub. No account, tracking, advertising or telemetry.">설정과 작업 기록은 PC에 보관합니다. 목록과 릴리스를 확인할 때 GitHub에 연결합니다. 회원가입, 추적, 광고, 사용량 수집이 없습니다.</p>
+<a href="https://github.com/jinjiofficial/JIT-Hub/blob/main/SECURITY.md" data-en="Security policy ↗">보안 정책 ↗</a></section>
+</main><footer>JIT STUDIO &nbsp; / &nbsp; BUILT WITH AI. INSPIRED BY HUMANITY.</footer>
+</body></html>

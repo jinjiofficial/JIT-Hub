@@ -1,0 +1,59 @@
+name: Signed release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Reviewed stable vX.Y.Z tag
+        required: true
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    environment: production
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Check reviewed tag and trust anchors
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          $version=([xml](Get-Content Directory.Build.props -Raw)).Project.PropertyGroup.Version
+          if($env:TAG -notmatch '^v[0-9]+\.[0-9]+\.[0-9]+$' -or $env:TAG -ne "v$version"){throw 'Stable version required'}
+          if((git rev-list -n 1 $env:TAG) -ne $env:GITHUB_SHA){throw 'Tag mismatch'}
+          if(!(Get-Content catalog/trust.json -Raw|ConvertFrom-Json).publicKey){throw 'No public key'}
+      - run: dotnet build -c Release -warnaserror
+      - run: dotnet run --project tests --no-build -c Release -- --live
+      - name: Stage compiler
+        run: |
+          $path=./scripts/compiler.ps1
+          "ISCC=$path" | Out-File $env:GITHUB_ENV -Append
+      - name: Sign and package
+        env:
+          PFX: ${{ secrets.SIGNING_PFX_BASE64 }}
+          PASSWORD: ${{ secrets.PFX_PASSWORD }}
+          MANIFEST_PEM: ${{ secrets.MANIFEST_PEM }}
+          TIMESTAMP_URL: ${{ vars.TIMESTAMP_URL }}
+        run: |
+          $temp=Join-Path $env:RUNNER_TEMP "publisher.pfx"
+          [IO.File]::WriteAllBytes($temp,[Convert]::FromBase64String($env:PFX))
+          try {
+            $pass=ConvertTo-SecureString $env:PASSWORD -AsPlainText -Force
+            Import-PfxCertificate -FilePath $temp -CertStoreLocation Cert:\CurrentUser\My -Password $pass | Out-Null
+            ./scripts/package.ps1 -Compiler $env:ISCC -Production
+          } finally { Remove-Item -LiteralPath $temp }
+      - name: Stage signed GitHub release for final review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          $artifacts=(Get-ChildItem build/dist -File).FullName
+          gh release create $env:TAG --verify-tag --draft --generate-notes @artifacts

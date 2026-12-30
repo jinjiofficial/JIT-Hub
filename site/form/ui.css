@@ -1,6 +1,6 @@
-@import '../../assets/fonts/fonts.css';
-@import '../tokens/tokens.css';
-@import '../motion/motion.css';
+
+@import 'tokens.css';
+@import 'motion.css';
 :root,
 [data-theme],
 .jf {
@@ -521,3 +521,4 @@ th {
     outline: 2px solid Highlight;
   }
 }
+

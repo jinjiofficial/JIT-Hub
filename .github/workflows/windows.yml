@@ -1,0 +1,40 @@
+name: Windows validation
+on:
+  push:
+    branches: [main]
+    paths: ['src/**','tests/**','catalog/**','installer/**','scripts/**','Directory.Build.props','.github/workflows/windows.yml','assets/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validation:
+    runs-on: windows-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Catalog validation
+        run: |
+          if (!(Test-Json -LiteralPath catalog/catalog.json -SchemaFile catalog/catalog.schema.json)) { throw 'Invalid catalog' }
+      - name: Build
+        run: dotnet build -c Release -warnaserror
+      - name: Test and security validation
+        run: dotnet run --project tests --no-build -c Release
+      - name: Windows packaging
+        run: |
+          $compiler=./scripts/compiler.ps1
+          ./scripts/package.ps1 -Compiler $compiler
+          & $compiler /Q /DIsolated /FTestSetup installer/Hub.iss
+          if ($LASTEXITCODE) {throw 'Isolated setup build failed'}
+          ./scripts/isolated.ps1
+          Move-Item -LiteralPath build/dist/TestSetup.exe -Destination build/TestSetup.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64-validation
+          path: build/dist
+      - name: Live GitHub validation
+        if: github.event_name == 'workflow_dispatch'
+        run: dotnet run --project tests --no-build -c Release -- --live
