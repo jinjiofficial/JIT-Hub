@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+.vs/
+build/
+*.user
+*.pfx
+*.pem
+*.key
+*.log

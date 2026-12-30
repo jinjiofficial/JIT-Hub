@@ -1,0 +1,2 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><AssemblyName>JIT.Hub.Core</AssemblyName></PropertyGroup>
+<ItemGroup><EmbeddedResource Include="../../catalog/pins.json;../../catalog/trust.json" /></ItemGroup></Project>

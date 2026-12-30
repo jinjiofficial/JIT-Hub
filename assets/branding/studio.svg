@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 54 54"
+     fill="currentColor">
+  <path d="M0 0 H54 L44 12 H15 V22 H37 L27 34 H15 V54 H0Z"/>
+  <path d="M30 38 H46 L54 54 H38Z"
+        opacity=".55"/>
+</svg>

@@ -1,0 +1,39 @@
+@keyframes jf-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--jf-distance-12));
+  }
+}
+@keyframes jf-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes jf-load {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes jf-wait {
+  to {
+    opacity: 0.45;
+  }
+}
+[data-reduce='true'],
+[data-reduce='true'] *,
+[data-reduce='true'] *::before,
+[data-reduce='true'] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

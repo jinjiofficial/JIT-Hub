@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>WinExe</OutputType><AssemblyName>JIT.Hub.Updater</AssemblyName>
+<ApplicationIcon>../../assets/branding/Hub.ico</ApplicationIcon>
+</PropertyGroup>
+<ItemGroup><ProjectReference Include="../Core/Core.csproj" />
+
+</ItemGroup></Project>

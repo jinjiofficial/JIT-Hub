@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "publisher": "JIT STUDIO",
+  "products": [
+    {
+      "id": "jit-vault",
+      "name": "JIT VAULT",
+      "description": {
+        "ko": "내 기기에 암호를 보관하는 비밀번호 관리자",
+        "en": "Local-first password manager"
+      },
+      "category": "applications",
+      "repository": "jinjiofficial/JIT-Vault",
+      "distributionType": "portable",
+      "assetPattern": "JIT-VAULT.exe",
+      "executable": "JIT-VAULT.exe",
+      "icon": "lock",
+      "enabled": true,
+      "platforms": [
+        "windows-x64"
+      ],
+      "actions": [
+        "download",
+        "docs",
+        "install",
+        "update",
+        "remove",
+        "launch"
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "jit-forge",
+      "name": "JIT FORGE",
+      "description": {
+        "ko": "Windows 설치 프로그램을 만드는 시각 편집기",
+        "en": "Visual Windows installer builder"
+      },
+      "category": "developer",
+      "repository": "jinjiofficial/JIT-Forge",
+      "distributionType": "installer",
+      "assetPattern": "JIT-Forge-*-win-x64-Setup.exe",
+      "executable": "JITForge.exe",
+      "icon": "forge",
+      "enabled": true,
+      "platforms": [
+        "windows-x64"
+      ],
+      "actions": [
+        "download",
+        "docs",
+        "install",
+        "update",
+        "remove",
+        "launch"
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "jit-notepad",
+      "name": "JIT NOTEPAD",
+      "description": {
+        "ko": "한글과 영어를 지원하는 가벼운 텍스트 편집기",
+        "en": "Lightweight native text editor"
+      },
+      "category": "applications",
+      "repository": "jinjiofficial/JIT-NOTEPAD",
+      "distributionType": "portable",
+      "assetPattern": "JITNotepad.exe",
+      "executable": "JITNotepad.exe",
+      "icon": "file",
+      "enabled": true,
+      "platforms": [
+        "windows-x64"
+      ],
+      "actions": [
+        "download",
+        "docs",
+        "install",
+        "update",
+        "remove",
+        "launch"
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "jit-pulse",
+      "name": "JIT PULSE",
+      "description": {
+        "ko": "Windows 11 실시간 하드웨어 모니터",
+        "en": "Live hardware monitor for Windows 11"
+      },
+      "category": "applications",
+      "repository": "jinjiofficial/JIT-Pulse",
+      "distributionType": "portable",
+      "assetPattern": "JIT-Pulse-*-win-x64.zip",
+      "executable": "JitPulse.exe",
+      "icon": "pulse",
+      "enabled": true,
+      "platforms": [
+        "windows-11-x64"
+      ],
+      "actions": [
+        "download",
+        "docs",
+        "install",
+        "update",
+        "remove",
+        "launch"
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "jit-sans",
+      "name": "JIT SANS",
+      "description": {
+        "ko": "기하학적 산세리프 서체 · 6가지 굵기",
+        "en": "Geometric sans serif in six weights"
+      },
+      "category": "typography",
+      "repository": "jinjiofficial/JIT-Sans",
+      "distributionType": "font",
+      "assetPattern": "JIT-Sans-*.zip",
+      "executable": "",
+      "icon": "type",
+      "enabled": true,
+      "platforms": [
+        "any"
+      ],
+      "actions": [
+        "download",
+        "docs",
+        "install",
+        "update",
+        "remove"
+      ],
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "jit-form",
+      "name": "JIT FORM",
+      "description": {
+        "ko": "JIT STUDIO의 디자인 토큰과 웹 컴포넌트",
+        "en": "Design tokens and web components"
+      },
+      "category": "design",
+      "repository": "jinjiofficial/JIT-Form",
+      "distributionType": "library",
+      "assetPattern": "jit-form-*.zip",
+      "executable": "",
+      "icon": "form",
+      "enabled": true,
+      "platforms": [
+        "any"
+      ],
+      "actions": [
+        "download",
+        "docs"
+      ],
+      "license": "MIT"
+    }
+  ]
+}

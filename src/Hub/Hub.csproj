@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>WinExe</OutputType><AssemblyName>JIT.Hub</AssemblyName>
+<ApplicationIcon>../../assets/branding/Hub.ico</ApplicationIcon>
+<UseWPF>true</UseWPF><ApplicationManifest>app.manifest</ApplicationManifest></PropertyGroup>
+<ItemGroup><ProjectReference Include="../Core/Core.csproj" />
+<Resource Include="../../assets/fonts/*.ttf" Link="Fonts/%(Filename)%(Extension)"/>
+<Resource Include="../../assets/branding/*.png" Link="Brand/%(Filename)%(Extension)"/>
+<Content Include="../../assets/fonts/OFL.txt;../../site/form/LICENSE;../../catalog/catalog.json;strings.json;icons.json" CopyToOutputDirectory="PreserveNewest" Link="%(Filename)%(Extension)"/>
+</ItemGroup></Project>
